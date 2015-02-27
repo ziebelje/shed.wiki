@@ -15,7 +15,7 @@ Open up firepit_effect inside SHED, then click the green arrow to the right of t
 
 ###Cubemitter tracks
 ```
-"cubemitter": {
+"cubemitter": {                                         <-- Unique name for this track
   "type": "cubemitter",                                 <-- Always "cubemitter"
   "cubemitter": "particles/fire/fire.cubemitter.json",  <-- The path to the cubemitter file¹
   "loop": true,                                         <-- Whether or not to loop the cubemitter track
