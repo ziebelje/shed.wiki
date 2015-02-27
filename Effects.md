@@ -1,12 +1,5 @@
 _Effects are nothing more than a set of data that describes how something looks, moves, and sounds. All effects are broken up into multiple tracks, each with a distinct type. In this tutorial, we'll be looking specifically at the firepit effect. I highly recommend that you download SHED, load up this effect, and play around as you read._
 
-**Assumptions**
-
-- You understand JSON
-- You know how to unpack a mod from the .smod file into a directory
-- You understand how files are referenced inside Stonehearth JSON files
-- You know how to download and run SHED
-
 #Let's start!
 
 Open up firepit_effect inside SHED, then click the green arrow to the right of the effect name to open the JSON file. You'll see that it's really nothing more than a list of tracks. Each of the tracks will be one of several types.
