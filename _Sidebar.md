@@ -1,0 +1,5 @@
+- [Basics](https://github.com/ziebelje/shed/wiki/Basics)
+  - [JSON](https://github.com/ziebelje/shed/wiki/JSON)
+  - [Files](https://github.com/ziebelje/shed/wiki/Files)
+- [Effects](https://github.com/ziebelje/shed/wiki/Effects)
+  - [Cubemitters](https://github.com/ziebelje/shed/wiki/Cubemitters)
