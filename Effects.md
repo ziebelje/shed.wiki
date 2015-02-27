@@ -1,5 +1,3 @@
-#Effects
-
 _Effects in Stonehearth are nothing more than a set of data that describes how something looks, moves, and sounds. All effects are broken up into multiple tracks, each with a distinct type. In this tutorial, we'll be looking specifically at the firepit effect. I highly recommend that you download SHED, load up this effect, and play around as you read._
 
 **Assumptions**
@@ -9,11 +7,11 @@ _Effects in Stonehearth are nothing more than a set of data that describes how s
 - You understand how files are referenced inside Stonehearth JSON files
 - You know how to download and run SHED
 
-##Let's start!
+#Let's start!
 
 Open up firepit_effect inside SHED, then click the green arrow to the right of the effect name to open the JSON file. You'll see that it's really nothing more than a list of tracks. Each of the tracks will be one of several types.
 
-###Cubemitter tracks
+##Cubemitter tracks
 ```
 "cubemitter": {                                         <-- Unique name for this track
   "type": "cubemitter",                                 <-- Always "cubemitter"
@@ -29,13 +27,13 @@ Open up firepit_effect inside SHED, then click the green arrow to the right of t
   }
 }
 ```
-####Try it!
+###Try it!
 There isn't much to play around with here, but the best way to learn what each transform does is to try changing it and see what happens. Saving changes to a file will automatically update the effect in SHED.
 
-###Sound tracks
+##Sound tracks
 [todo]
 
-###Light tracks
+##Light tracks
 [todo]
 
 
