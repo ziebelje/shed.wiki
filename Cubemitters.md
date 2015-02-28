@@ -27,12 +27,98 @@ First, let's take a look at an overview of the file.
 }
 ```
 
-Cubemitters have **three main sets of properties**:
+Each of these properties typically describe two different things:
 
-1. Where they are created
-2. How they are created
-3. How they behave
+1. How the particle is created
+2. How the particle behaves over it's lifetime
 
-###Where they are created
-###How they are created
-###How they behave
+Here's a sample of how one of these properties might look.
+
+```
+"start": {           // How the particle is created
+  "kind": "...",     // CONSTANT, RANDOM_BETWEEN
+  "values": ...      // Values that describe this property
+},
+"over_lifetime": {   // How the particle behaves over it's lifetime
+  "kind": "...",     // CURVE, RANDOM_BETWEEN_CURVES
+  "values": ...      // Values that describe this property
+}
+
+```
+
+Before understanding anything else, you must understand the `kind` property.
+
+###CONSTANT
+This is simple. If the kind is `CONSTANT`, then the value in the `values` property never changes. In the example below, the scale of every particle will always be 0.1. This means every particle created will be the same size.
+```
+"scale": {
+  "start": {
+    "kind": "CONSTANT",
+    "values": [0.1]
+  }
+}
+```
+
+###RANDOM_BETWEEN
+The value will be random between the two values you provide. In the example below, the scale of every particle will be randomized between 0.1 and 0.2, giving you a mix of particle sizes.
+```
+"scale": {
+  "start": {
+    "kind": "RANDOM_BETWEEN",
+    "values": [0.1, 0.2]
+  }
+}
+```
+
+###CURVE
+Curves are used to describe how a property changes over the lifetime of the particle. The values attribute is an array of arrays, where the first value is time (from 0 to 1), and the second value is the actual value. A time value of 0 represents the start of the particle lifespan, and a time value of 1 represents the end.
+
+In this example, the scale of the particle is changing. When it's created, the scale is 0.1. Halfway into the particle's lifetime, the scale will have doubled to 0.2. Then the particle will scale down all the way to 0 at the end of it's life before being destroyed.
+```
+"scale": {
+  "over_lifetime": {
+    "kind": "CURVE",
+    "values": [
+      [0.0, 0.1], [0.50, 0.2], [1.0, 0]
+    ]
+  }
+}
+```
+
+###RANDOM_BETWEEN_CURVES
+This is the most complex of all the options. Instead of following one set curve, each particle will follow a semi-random curve. The properties here define the boundary curves.
+
+In this example, we are defining two curves. One from a scale of 0.1 to 0.2, and another from 0.1 to 0.5. This means that all particles will be at a scale of 0.1 initially, then scale randomly up somewhere between 0.2 and 0.5 over their lifetime. These curves can have as many points as desired to create a number of complex looks.
+```
+"scale": {
+  "over_lifetime": {
+    "kind": "RANDOM_BETWEEN_CURVES",
+    "values": [
+      [[0.0, 0.1], [1.0, 0.2]],
+      [[0.0, 0.1], [1.0, 0.5]]
+    ]
+  }
+}
+```
+
+###Particle
+This describes information about the particle in two different categories: It's initial behavior and the behavior over it's lifetime.
+####Lifetime
+```
+"lifetime": {
+  "start": {
+    "kind": "RANDOM_BETWEEN",
+    "values": [1.0, 1.3]
+  }
+}
+```
+####Speed
+####Color
+####Scale
+####Rotation
+####Velocity
+
+###Emission
+####Rate
+####Origin
+####Angle
