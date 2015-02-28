@@ -108,12 +108,23 @@ This describes information about the particle in two different categories: It's 
 The lifetime of the particles, in seconds.
 
 ####Speed
-How fast the particles move. By default, all speed is applied in the direction of the emitter. Emitters by default point in the positive z direction.
+How fast the particles move. By default, all speed is applied in the direction of the emitter. Emitters by default point in the positive z direction. You can change the direction of the emitter by changing the rx, ry, rz transform values on the effect.
+
+Speed is defined in voxels/second, where the size of a voxel is the size of one terrain voxel. The over_lifetime values are scalar values. For example, when defining speed over_lifetime to be 2, you are setting the speed to be 2 times what it originally was, not 2 voxels/second.
 
 ####Color
+Red, green, blue, and alpha (opacity) components of the particle color. A constant color is defined as the `[r, g, b, a]` components. A RANDOM_BETWEEN value is defined as `[[r1, g1, b1, a1], [r2, g2, b2, a2]]`. Each component value will be chosen between the two values you specify. For example, the red value will be chosen between r1 and r2. All values should be between 0 and 1.
+
+When specifying changes over lifetime, use `over_lifetime_r`, `over_lifetime_g`, `over_lifetime_b`, `over_lifetime_a`.
+
 ####Scale
+This defines the size of the particle. A scale of 1 is the same size as one terrain voxel. When defining scale over_lifetime, the values are relative. For example, a scale of 2 in the over_lifetime field will double the size of the particle instead of setting it to an absolute scale of 2.
+
 ####Rotation
+Individual particle rotation in degrees. When specifying over_lifetime values to rotation, use `rotation_x`, `rotation_y`, `rotation_z` to specify which axis to rotate about.
+
 ####Velocity
+[todo]
 
 ###Emission
 ####Rate
