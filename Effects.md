@@ -1,27 +1,27 @@
-_Effects are nothing more than a set of data that describes how something looks, moves, and sounds. All effects are broken up into multiple tracks, each with a distinct type. In this tutorial, we'll be looking specifically at the firepit effect. I highly recommend that you download SHED, load up this effect, and play around as you read._
+_Effects are nothing more than a set of data that describes how something looks, moves, and sounds. All effects are broken up into multiple tracks, each with a distinct type._
 
 ##Let's start!
 
-Open up firepit_effect inside SHED, then click the green arrow to the right of the effect name to open the JSON file. You'll see that it's really nothing more than a list of tracks. Each of the tracks will be one of several types.
+If you oepn up an effect file, you'll see that it's really nothing more than a list of tracks. Each of the tracks will be one of several types.
 
 ###Cubemitter tracks ([Read more](https://github.com/ziebelje/shed/wiki/Cubemitters))
 ```
-"cubemitter": {                                         <-- Unique name for this track
-  "type": "cubemitter",                                 <-- Always "cubemitter"
-  "cubemitter": "particles/fire/fire.cubemitter.json",  <-- The path to the cubemitter file¹
-  "loop": true,                                         <-- Whether or not to loop the cubemitter track
+"cubemitter": {           <-- Unique name for this track
+  "type": "cubemitter",   <-- Always "cubemitter"
+  "cubemitter": "...",    <-- The path to the cubemitter file¹
+  "loop": ...,            <-- Whether or not to loop the cubemitter track
   "transforms": {
-    "x":0,          <┓
-    "y":0,          <╋-- Translation on the x, y, and z axis
-    "z":0,          <┛
-    "rx":90,        <┓
-    "ry":0,         <╋-- Rotation on the x, y, and z axis
-    "rz":0          <┛
+    "x": ...,             <┓
+    "y": ...,             <╋-- Translation on the x, y, and z axis, in voxels
+    "z": ...,             <┛
+    "rx": ...,            <┓
+    "ry": ...,            <╋-- Rotation on the x, y, and z axis, in degrees
+    "rz": ...             <┛
   }
 }
 ```
 ####Try it!
-There isn't much to play around with here, but the best way to learn what each transform does is to try changing it and see what happens. Saving changes to a file will automatically update the effect in SHED.
+There isn't much to play around with here, but the best way to learn what each transform does is to try changing it and see what happens.
 
 ###Sound tracks
 [todo]
