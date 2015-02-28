@@ -122,7 +122,11 @@ This defines the size of the particle. A scale of 1 is the same size as one terr
 Individual particle rotation in degrees. When specifying over_lifetime values to rotation, use `rotation_x`, `rotation_y`, and `rotation_z` to specify which axis to rotate about.
 
 ####Velocity
-[todo]
+Velocity describes how the particles move in specific directions. The `start` property is not used here, since a start velocity of the defined speed in the positive z direction is implied.
+
+You should specify `over_lifetime_x`, `over_lifetime_y`, and `over_lifetime_z` here to make particles move in anything other than a straight line.
+
+Important note: The velocity you specify is always relative to the global Stonehearth axis. For example, setting the y velocity to be positive will always move the particle on the global y-axis. Rotating the cubemitter inside of an effect will not change the velocity components.
 
 ###Emission
 These properties define where and how particles are emitted.
@@ -131,7 +135,7 @@ These properties define where and how particles are emitted.
 Rate in particles/second to create. All cubemitters are capped to 100 particles at any given time and will stop creating new particles once this limit is reached. Effects with multiple cubemitters may have more than 100 particles. Setting this value really high will tend to create a burst of particles.
 
 ####Origin
-The origin `surface` can be either `RECTANGLE` or `POINT`. If you specify `RECTANGLE`, a rectangle will be created on the x, y axis with the specified width and height. A `POINT` surface will be a single point origin and ignores the values parameter.
+The origin `surface` can be either `RECTANGLE` or `POINT`. If you specify `RECTANGLE`, a rectangle will be created on the xy-axis with the specified width and height. A `POINT` surface will be a single point origin and ignores the values parameter.
 
 ####Angle
 Emission angle in degrees. It's easiest to understand this using a `POINT` origin. An angle of `0` will emit particles from the origin in a straight line. An angle of `45` will emit particles in a cone that is 45° in every direction from the axis. An emission angle of `90` would create a dome, and an emission angle of `180` would create a sphere.
