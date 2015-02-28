@@ -1,15 +1,13 @@
-_Cubemitters are the particle systems of Stonehearth. Instead of emitting 2D particles, cubemitters emit...cubes! In this tutorial, we'll be looking specifically at the fire cubemitter. I highly recommend that you download SHED, load up this effect, and play around as you read._
+_Cubemitters are the particle systems of Stonehearth. Instead of emitting 2D particles, cubemitters emit...cubes! There are a number of different properties you can specify, but once you understand what the different values and types are, cubemitters become fairly easy._
 
 ##Let's start!
-
-Open up firepit_effect inside SHED, then click the green arrow to the right of the cubemitter name to open the JSON file. This file might seem quite daunting, but it's quite straightforward if you take it piece by piece.
 
 First, let's take a look at an overview of the file.
 
 ```
 {
-  "name": "fire",       // The name of the cubemitter (currently has no purpose)
-  "duration": 20,       // How long (in seconds) this cubemitter lasts
+  "name": "...",        // The name of the cubemitter (currently has no purpose)
+  "duration": ...,      // How long (in seconds) this cubemitter lasts
   "material": "...",    // A material (optional) that describes how the particle is rendered
   "particle": {         // Particle information
     "lifetime": {...},  // How long the particle lasts before it is destroyed
@@ -30,7 +28,7 @@ First, let's take a look at an overview of the file.
 Each of these properties typically describe two different things:
 
 1. How the particle is created
-2. How the particle behaves over it's lifetime
+2. How the particle behaves over it's lifetime (ex: how it moves or scales over time)
 
 Here's a sample of how one of these properties might look.
 
@@ -46,10 +44,10 @@ Here's a sample of how one of these properties might look.
 
 ```
 
-Before understanding anything else, you must understand the `kind` property.
+Before understanding anything else, it's important to understand the `kind` property.
 
 ###CONSTANT
-This is simple. If the kind is `CONSTANT`, then the value in the `values` property never changes. In the example below, the scale of every particle will always be 0.1. This means every particle created will be the same size.
+This is simple. If the kind is `CONSTANT`, then the value in the `values` property never changes. In the example below, the scale of every particle will always be `0.1`. This means every particle created will be the same size.
 ```
 "scale": {
   "start": {
@@ -60,7 +58,7 @@ This is simple. If the kind is `CONSTANT`, then the value in the `values` proper
 ```
 
 ###RANDOM_BETWEEN
-The value will be random between the two values you provide. In the example below, the scale of every particle will be randomized between 0.1 and 0.2, giving you a mix of particle sizes.
+The value will be random between the two values you provide. In the example below, the scale of every particle will be randomized between `0.1` and `0.2`, giving you a mix of particle sizes.
 ```
 "scale": {
   "start": {
@@ -73,7 +71,7 @@ The value will be random between the two values you provide. In the example belo
 ###CURVE
 Curves are used to describe how a property changes over the lifetime of the particle. The values attribute is an array of arrays, where the first value is time (from 0 to 1), and the second value is the actual value. A time value of 0 represents the start of the particle lifespan, and a time value of 1 represents the end.
 
-In this example, the scale of the particle is changing. When it's created, the scale is 0.1. Halfway into the particle's lifetime, the scale will have doubled to 0.2. Then the particle will scale down all the way to 0 at the end of it's life before being destroyed.
+In this example, the scale of the particle is changing. At time 0, the scale is `0.1`. Halfway into the particle's lifetime, the scale will have doubled to `0.2`. Then the particle will scale down all the way to `0` at the end of it's life before being destroyed.
 ```
 "scale": {
   "over_lifetime": {
@@ -88,7 +86,7 @@ In this example, the scale of the particle is changing. When it's created, the s
 ###RANDOM_BETWEEN_CURVES
 This is the most complex of all the options. Instead of following one set curve, each particle will follow a semi-random curve. The properties here define the boundary curves.
 
-In this example, we are defining two curves. One from a scale of 0.1 to 0.2, and another from 0.1 to 0.5. This means that all particles will be at a scale of 0.1 initially, then scale randomly up somewhere between 0.2 and 0.5 over their lifetime. These curves can have as many points as desired to create a number of complex looks.
+In this example, we are defining two curves. One from a scale of `0.1` to `0.2`, and another from `0.1` to `0.5`. This means that all particles will be at a scale of `0.1` at time 0, then scale randomly up somewhere between `0.2` and `0.5` over their lifetime. These curves can have as many points as desired to create a number of complex looks.
 ```
 "scale": {
   "over_lifetime": {
@@ -102,26 +100,26 @@ In this example, we are defining two curves. One from a scale of 0.1 to 0.2, and
 ```
 
 ###Particle
-This describes information about the particle in two different categories: It's initial behavior and the behavior over it's lifetime.
+This describes information about the particle in two different categories: It's initial behavior (start) and the behavior over it's lifetime (over_lifetime).
 
 ####Lifetime
 The lifetime of the particles, in seconds.
 
 ####Speed
-How fast the particles move. By default, all speed is applied in the direction of the emitter. Emitters by default point in the positive z direction. You can change the direction of the emitter by changing the rx, ry, rz transform values on the effect.
+How fast the particles move. By default, all speed is applied in the direction of the emitter. Emitters by default point in the positive z direction. You can change the direction of the emitter by changing the `rx`, `ry`, and `rz` transform values on the effect.
 
-Speed is defined in voxels/second, where the size of a voxel is the size of one terrain voxel. The over_lifetime values are scalar values. For example, when defining speed over_lifetime to be 2, you are setting the speed to be 2 times what it originally was, not 2 voxels/second.
+Speed is defined in voxels/second, where the size of a voxel is the size of one terrain voxel. The `over_lifetime` values are scalar values. For example, when defining speed `over_lifetime` to be `2`, you are setting the speed to be 2 times what it originally was, not 2 voxels/second.
 
 ####Color
-Red, green, blue, and alpha (opacity) components of the particle color. A constant color is defined as the `[r, g, b, a]` components. A RANDOM_BETWEEN value is defined as `[[r1, g1, b1, a1], [r2, g2, b2, a2]]`. Each component value will be chosen between the two values you specify. For example, the red value will be chosen between r1 and r2. All values should be between 0 and 1.
+Red, green, blue, and alpha (opacity) components of the particle color. A `CONSTANT` color is defined as the `[r, g, b, a]` components. A `RANDOM_BETWEEN` value is defined as `[[r1, g1, b1, a1], [r2, g2, b2, a2]]`. Each component value will be chosen between the two values you specify. For example, the red value will be chosen between `r1` and `r2`. All values should be between 0 and 1.
 
 When specifying changes over lifetime, use `over_lifetime_r`, `over_lifetime_g`, `over_lifetime_b`, `over_lifetime_a`.
 
 ####Scale
-This defines the size of the particle. A scale of 1 is the same size as one terrain voxel. When defining scale over_lifetime, the values are relative. For example, a scale of 2 in the over_lifetime field will double the size of the particle instead of setting it to an absolute scale of 2.
+This defines the size of the particle. A scale of 1 is the same size as one terrain voxel. When defining scale `over_lifetime`, the values are relative. For example, a scale of `2` in the `over_lifetime` field will double the size of the particle instead of setting it to an absolute scale of 2.
 
 ####Rotation
-Individual particle rotation in degrees. When specifying over_lifetime values to rotation, use `rotation_x`, `rotation_y`, `rotation_z` to specify which axis to rotate about.
+Individual particle rotation in degrees. When specifying over_lifetime values to rotation, use `rotation_x`, `rotation_y`, and `rotation_z` to specify which axis to rotate about.
 
 ####Velocity
 [todo]
@@ -130,10 +128,10 @@ Individual particle rotation in degrees. When specifying over_lifetime values to
 These properties define where and how particles are emitted.
 
 ####Rate
-Rate in particles/second to create. All cubemitters  capped to 100 particles at any given time and will stop creating new particles once this limit is reached. Effects with multiple cubemitters may have more than 100 particles.
+Rate in particles/second to create. All cubemitters are capped to 100 particles at any given time and will stop creating new particles once this limit is reached. Effects with multiple cubemitters may have more than 100 particles. Setting this value really high will tend to create a burst of particles.
 
 ####Origin
-The origin `surface` can be either RECTANGLE or POINT. If you specify RECTANGLE, a rectangle will be created on the x, y axis with the specified width and height. A POINT surface will be a single point origin and ignores the values parameter.
+The origin `surface` can be either `RECTANGLE` or `POINT`. If you specify `RECTANGLE`, a rectangle will be created on the x, y axis with the specified width and height. A `POINT` surface will be a single point origin and ignores the values parameter.
 
 ####Angle
-Emission angle in degrees. It's easiest to understand this using a POINT origin. An angle of 0° will emit particles from the origin in a straight line. An emission angle of 45° will emit particles in a cone that is 45° in every direction from the axis. An emission angle of 90° would create a dome, and an emission angle of 180° would create a sphere.
+Emission angle in degrees. It's easiest to understand this using a `POINT` origin. An angle of `0` will emit particles from the origin in a straight line. An angle of `45` will emit particles in a cone that is 45° in every direction from the axis. An emission angle of `90` would create a dome, and an emission angle of `180` would create a sphere.
