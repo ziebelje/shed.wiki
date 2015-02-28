@@ -103,16 +103,13 @@ In this example, we are defining two curves. One from a scale of 0.1 to 0.2, and
 
 ###Particle
 This describes information about the particle in two different categories: It's initial behavior and the behavior over it's lifetime.
+
 ####Lifetime
-```
-"lifetime": {
-  "start": {
-    "kind": "RANDOM_BETWEEN",
-    "values": [1.0, 1.3]
-  }
-}
-```
+The lifetime of the particles, in seconds.
+
 ####Speed
+How fast the particles move. By default, all speed is applied in the direction of the emitter. Emitters by default point in the positive z direction.
+
 ####Color
 ####Scale
 ####Rotation
