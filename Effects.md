@@ -4,7 +4,7 @@ _Effects are nothing more than a set of data that describes how something looks,
 
 Open up firepit_effect inside SHED, then click the green arrow to the right of the effect name to open the JSON file. You'll see that it's really nothing more than a list of tracks. Each of the tracks will be one of several types.
 
-###Cubemitter tracks
+###Cubemitter tracks ([Read more](https://github.com/ziebelje/shed/wiki/Cubemitters))
 ```
 "cubemitter": {                                         <-- Unique name for this track
   "type": "cubemitter",                                 <-- Always "cubemitter"
