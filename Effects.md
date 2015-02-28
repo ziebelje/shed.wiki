@@ -4,6 +4,8 @@ _Effects are nothing more than a set of data that describes how something looks,
 
 If you oepn up an effect file, you'll see that it's really nothing more than a list of tracks. Each of the tracks will be one of several types.
 
+The best way to understand these files is to open one up and begin playing around with the values. Watch what happens when you change things.
+
 ###Cubemitter tracks ([Read more](https://github.com/ziebelje/shed/wiki/Cubemitters))
 ```
 "cubemitter": {           <-- Unique name for this track
@@ -20,8 +22,6 @@ If you oepn up an effect file, you'll see that it's really nothing more than a l
   }
 }
 ```
-####Try it!
-There isn't much to play around with here, but the best way to learn what each transform does is to try changing it and see what happens.
 
 ###Sound tracks
 [todo]
