@@ -127,6 +127,13 @@ Individual particle rotation in degrees. When specifying over_lifetime values to
 [todo]
 
 ###Emission
+These properties define where and how particles are emitted.
+
 ####Rate
+Rate in particles/second to create. All cubemitters  capped to 100 particles at any given time and will stop creating new particles once this limit is reached. Effects with multiple cubemitters may have more than 100 particles.
+
 ####Origin
+The origin `surface` can be either RECTANGLE or POINT. If you specify RECTANGLE, a rectangle will be created on the x, y axis with the specified width and height. A POINT surface will be a single point origin and ignores the values parameter.
+
 ####Angle
+Emission angle in degrees. It's easiest to understand this using a POINT origin. An angle of 0° will emit particles from the origin in a straight line. An emission angle of 45° will emit particles in a cone that is 45° in every direction from the axis. An emission angle of 90° would create a dome, and an emission angle of 180° would create a sphere.
